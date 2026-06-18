@@ -1,0 +1,109 @@
+body {
+    margin: 0;
+    display: grid;
+    /* 1行目（ヘッダー）：高さ自動(auto)
+      2行目（メイン部分）：画面の残りの高さ(1fr)
+    */
+    grid-template-rows: auto 1fr;
+    
+    /*
+      1列目（メニュー）：幅自動(auto)
+      2列目（コンテンツ）：残り全体の幅(1fr)
+    */
+    grid-template-columns: auto 1fr;
+    
+    /* 画面全体の設計図 */
+    grid-template-areas: 
+        "header  header"
+        "sidebar main";
+    
+    /* 画面いっぱいの高さを確保 */
+    min-height: 100vh;
+}
+
+/* ヘッダー全体のスタイル */
+.header {
+    grid-area: header;
+    display: flex;        /* 横並びにするためにflexに変更 */
+    align-items: center;  /* 上下中央揃え */
+    gap: 30px;            /* 「三」と「icon」の間の隙間 */
+    padding: 15px 30px;
+    font-size:20px;
+}
+
+.icon{
+    margin-left: 30px;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    border: 1px solid #cccccc;  /* 枠線の色 */
+    border-radius: 40px;        /* これで左右が綺麗な丸になります */
+    background-color: #f8f8f8;  /* 左側の入力欄部分の薄いグレー */
+    height: 36px;               /* 本家に近い高さ */
+    overflow: hidden;           /* 角丸からはみ出た中身をカット */
+    flex-grow: 1;               /* 画面に合わせて横に広がる */
+    max-width: 500px;           /* 広がりすぎないように制限 */
+    margin-left: auto;
+    width: 450px;             /* 真ん中に配置 */
+}
+
+/* 「検索」の文字が入る左側 */
+.s1 {
+    flex-grow: 1;
+    padding-left: 16px;
+    font-size: 14px;
+    color: #888888;             /* 本家っぽい薄い文字色 */
+}
+
+/* 右側の虫眼鏡が入るボタン部分 */
+.s2 {
+    width: 64px;                /* ボタンの横幅 */
+    height: 100%;
+    background-color: #f0f0f0;  /* 左側より少しだけ濃いグレー */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* 【ここがポイント】左側にだけ縦線を引く */
+    border-left: 1px solid #cccccc; 
+    
+    font-size: 16px;
+}
+
+.mic {
+    font-size: 18px;
+    background-color: #f0f0f0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    
+    /* 【ここを追加】マイクの右側に自動で大きな余白を作る */
+    margin-right: auto; 
+}
+
+/* サイドメニュー全体のスタイル */
+.menu {
+    grid-area: sidebar;
+    display: flex;          /* 縦に並べる */
+    flex-direction: column;
+    align-items: center;    /* 左右の中央揃え */
+    gap: 20px;              /* メニュー項目同士の上下の隙間 */
+    padding: 15px 10px;
+}
+
+/* 各メニューボタン（ホーム、ショートなど）の中身 */
+.menu2 {
+    display: flex;
+    flex-direction: column; /* アイコンと文字を縦並びに */
+    align-items: center;    /* 中央揃え */
+    cursor: pointer;
+}
+
+.home1 { font-size: 20px; }
+.home2 { font-size: 10px; margin-top: 4px; }
